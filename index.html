@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Console Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.20.0"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="app-container">
+        <header>
+            <h1>Game Console Generator</h1>
+        </header>
+        <main>
+            <aside id="controls-wrapper">
+                <form id="control-panel" class="panel" aria-labelledby="control-panel-heading">
+                    <fieldset>
+                        <legend class="heading-group">
+                            <h2 id="control-panel-heading">Options</h2>
+                        </legend>
+                        <div class="option-group">
+                            <label for="era-select">Era</label>
+                            <select id="era-select">
+                                <option value="1970s woodgrain">1970s</option>
+                                <option value="8-bit era">8-bit</option>
+                                <option value="16-bit era">16-bit</option>
+                                <option value="32-bit era">32-bit</option>
+                                <option value="64-bit era">64-bit</option>
+                                <option value="Y2K aesthetic">Y2K</option>
+                                <option value="early 2000s">2000s</option>
+                                <option value="late 2000s glossy">Late 2000s</option>
+                                <option value="modern futuristic">Modern</option>
+                                <option value="retrofuturistic">Retrofuturistic</option>
+                                <option value="atompunk">Atompunk</option>
+                                <option value="cyberpunk future">Cyberpunk</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label for="form-factor-select">Form Factor</label>
+                            <select id="form-factor-select">
+                                <option value="home console">Home Console</option>
+                                <option value="handheld console">Handheld</option>
+                                <option value="hybrid console">Hybrid</option>
+                                <option value="unusual experimental console">Experimental</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label for="material-select">Material</label>
+                            <select id="material-select">
+                                <option value="matte plastic">Matte Plastic</option>
+                                <option value="transparent plastic">Transparent Plastic</option>
+                                <option value="brushed metal">Brushed Metal</option>
+                                <option value="wood grain">Wood Grain</option>
+                                <option value="pearlescent white">Pearlescent</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label for="style-select">Style</label>
+                            <select id="style-select">
+                                <option value="minimalist">Minimalist</option>
+                                <option value="brutalist">Brutalist</option>
+                                <option value="art deco">Art Deco</option>
+                                <option value="bio-mechanical">Bio-mechanical</option>
+                                <option value="steampunk">Steampunk</option>
+                                <option value="googie">Googie</option>
+                                <option value="memphis design">Memphis</option>
+                                <option value="de stijl">De Stijl</option>
+                                <option value="bauhaus">Bauhaus</option>
+                                <option value="gothic revival">Gothic Revival</option>
+                                <option value="skeuomorphic">Skeuomorphic</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label for="color-input">Primary Color</label>
+                            <div class="color-input-wrapper">
+                                <input type="color" id="color-input" value="#4a4a4a">
+                                <input type="text" id="color-hex-input" value="#4a4a4a" maxlength="7">
+                            </div>
+                        </div>
+                        <div class="option-group">
+                            <label for="feature-input">Unique Feature</label>
+                            <input type="text" id="feature-input" placeholder="e.g., transparent casing" value="transparent casing">
+                        </div>
+                        <div class="option-group">
+                            <label for="animation-style-select">Animation Style</label>
+                            <select id="animation-style-select">
+                                <option value="none">None</option>
+                                <option value="subtle-glow">Subtle Glow</option>
+                                <option value="pulsing-lights">Pulsing Lights</option>
+                                <option value="spinning-logo">Floating Effect</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label>Accessories</label>
+                            <div id="accessories-group" class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="accessory-controller" name="accessories" value="an ergonomic controller">
+                                    <label for="accessory-controller">Controller</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="accessory-headset" name="accessories" value="a wireless headset">
+                                    <label for="accessory-headset">Headset</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="accessory-vr" name="accessories" value="VR goggles">
+                                    <label for="accessory-vr">VR Goggles</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="accessory-motion" name="accessories" value="a motion controller wand">
+                                    <label for="accessory-motion">Motion Controller</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="button-group">
+                            <button type="button" id="generate-btn">Generate</button>
+                            <button type="button" id="randomize-btn">Surprise Me!</button>
+                        </div>
+                    </fieldset>
+                </form>
+            </aside>
+            <section id="display-panel" class="panel" role="region" aria-live="polite">
+                <div id="screen-content">
+                     <div class="placeholder">
+                      <p>Awaiting Input</p>
+                      <p class="small">Select options and press Generate</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <section id="history-panel" class="panel">
+            <div class="panel-header">
+                <h2>Generation History</h2>
+                <button id="clear-history-btn" type="button">Clear History</button>
+            </div>
+            <div id="history-grid">
+                <!-- History items will be injected here -->
+            </div>
+        </section>
+        <footer>
+            <p>Powered by Gemini AI</p>
+        </footer>
+    </div>
+    <script type="module" src="index.js"></script>
+</body>
+</html>
